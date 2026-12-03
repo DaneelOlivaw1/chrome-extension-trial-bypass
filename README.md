@@ -15,7 +15,11 @@
 
 下面主要说扩展。
 
-## 安装（一次性，约 1 分钟）
+## 给客户安装（下载即用）
+
+到 GitHub **Releases** 下载 `wx-html-importer-x.y.z.crx`，先打开 `chrome://extensions` 的「开发者模式」，再把 crx 拖进去即可。详细步骤和常见报错见 [docs/install.md](docs/install.md)。
+
+## 自己装（开发用，约 1 分钟）
 
 1. 地址栏打开 `chrome://extensions`
 2. 右上角打开「**开发者模式**」
@@ -71,3 +75,15 @@
 - 界面放在 Shadow DOM 里，样式与公众号页面互不污染。
 - 正文写入：调用 `mp_editor_set_content`，参数 `{ content: body内HTML }`；失败则聚焦编辑器、全选、派发一次带 `text/html` 的 `ClipboardEvent('paste')`。
 - 写入后按「新内容前 12 个字是否出现」校验，避免把旧正文误判成成功。
+
+## 打包与自动发布
+
+- 本地打包：`bash scripts/build-crx.sh`，产物在 `dist/`（`.crx` + `.zip`）。
+- 签名密钥在 `keys/extension.pem`，固定它可保证扩展 ID 不变（`oekoiedgihcpfepkahnbohenkjioldei`），客户覆盖升级不会丢设置。
+- 打 tag 推送即自动构建并发 Release：
+
+  ```bash
+  git tag v1.0.0 && git push origin v1.0.0
+  ```
+
+  工作流见 `.github/workflows/release.yml`。

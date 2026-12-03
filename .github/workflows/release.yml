@@ -1,0 +1,38 @@
+name: build-crx
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 Chrome 与打包工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb zip
+          google-chrome --version || true
+
+      - name: 打包 crx
+        run: xvfb-run -a bash scripts/build-crx.sh
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: wx-html-importer
+          path: dist/*
+
+      - name: 发布 Release（打 tag 时）
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.crx
+            dist/*.zip
