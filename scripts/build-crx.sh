@@ -53,8 +53,21 @@ fi
 
 cp "$TMP/extension.crx" "$ROOT/dist/$NAME.crx"
 
-# 同时给一份 zip，方便源码分发 / 重新加载
-( cd "$EXT_DIR" && zip -qr "$ROOT/dist/$NAME.zip" . -x "*.DS_Store" )
+# 同时给一份 zip：解压后即可「加载已解压」，并附一份安装说明
+ZIPDIR="$TMP/zip"
+cp -R "$EXT_DIR" "$ZIPDIR"
+cat > "$ZIPDIR/INSTALL.txt" <<'TXT'
+公众号 HTML 导入 —— 安装说明
+
+1. 把这个文件夹放在一个固定位置（以后不要删、不要移动）
+2. 地址栏打开 chrome://extensions
+3. 打开右上角「开发者模式」
+4. 点「加载已解压的扩展程序」，选择这个文件夹（能看到 manifest.json）
+5. 打开公众号「图文编辑」页，右下角出现绿色「导入 HTML」按钮即可
+
+更新：用新版文件覆盖本文件夹内容，然后在扩展页点卡片上的刷新按钮。
+TXT
+( cd "$ZIPDIR" && zip -qr "$ROOT/dist/$NAME.zip" . -x "*.DS_Store" )
 
 echo "已生成:"
 echo "  dist/$NAME.crx"
