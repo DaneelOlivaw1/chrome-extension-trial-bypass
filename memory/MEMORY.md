@@ -15,3 +15,8 @@
 - [[打-tag-触发-ci-自动打包并发布-crx-zip]]：打 tag 触发 CI 自动打包并发布 crx/zip（发布新版本或排查 CI Release 时）
 - [[自签名-crx-安装需先开启-chrome-开发者模式]]：自签名 crx 安装需先开启 Chrome 开发者模式（写客户安装说明或处理安装报错时）
 - [[chrome-网上应用店-unlisted-可作为免开发者模式安装备选]]：Chrome 网上应用店 unlisted 可作为免开发者模式安装备选（评估客户安装体验或规划上架时）
+- [[chrome-75-拒绝自签名-crx-报-crx-required-proof-missing]]：Chrome 75+ 拒绝自签名 crx，报 CRX_REQUIRED_PROOF_MISSING（处理 Chrome 扩展安装失败或规划发布方式时）
+- [[扩展发布-zip-应内置安装说明并在-release-验证附件]]：扩展发布 zip 应内置安装说明并在 Release 验证附件（制作扩展发布包或发布后验收时）
+- [[chrome-商店账号为-a2265970279-gmail-com-default-配置已登录]]：Chrome 商店账号为 a2265970279@gmail.com，Default 配置已登录（登录 Chrome 开发者后台或确认发布账号时）
+- [[google-后台自动登录易点到隐藏-外层元素-需先检查可见结构]]：Google 后台自动登录易点到隐藏/外层元素，需先检查可见结构（用浏览器自动化操作 Google 登录或二次验证时）
+- [[ego-browser-需先安装-cli-可用于操作-chrome-商店后台]]：ego-browser 需先安装，CLI 可用于操作 Chrome 商店后台（准备用 ego 浏览器上架或操作 Google 后台时）

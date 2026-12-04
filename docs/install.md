@@ -2,6 +2,11 @@
 
 > 只支持 Chrome / Edge 等 Chromium 内核浏览器；不支持 Safari、Firefox。
 
+## 方式零：Chrome 网上应用店（审核中）
+
+商店地址：https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf
+审核通过后，点「添加至 Chrome」即可，无需开发者模式。审核期间用下面的方式一。
+
 ## 方式一：解压加载（推荐，最稳）
 
 1. 打开本项目的 **Releases** 页面，下载 `wx-html-importer-x.y.z.zip`
