@@ -17,7 +17,9 @@
 
 ## 给客户安装（下载即用）
 
-到 GitHub **Releases** 下载 `wx-html-importer-x.y.z.crx`，先打开 `chrome://extensions` 的「开发者模式」，再把 crx 拖进去即可。详细步骤和常见报错见 [docs/install.md](docs/install.md)。
+到 GitHub **Releases** 下载 `wx-html-importer-x.y.z.zip`，解压到固定目录，然后在 `chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」选这个文件夹。
+
+> 为什么不推荐 crx：Chrome 75+ 要求 crx 带商店签名，自签名包会报 `CRX_REQUIRED_PROOF_MISSING`。详见 [docs/install.md](docs/install.md)。
 
 ## 自己装（开发用，约 1 分钟）
 
