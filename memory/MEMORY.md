@@ -20,3 +20,4 @@
 - [[chrome-商店账号为-a2265970279-gmail-com-default-配置已登录]]：Chrome 商店账号为 a2265970279@gmail.com，Default 配置已登录（登录 Chrome 开发者后台或确认发布账号时）
 - [[google-后台自动登录易点到隐藏-外层元素-需先检查可见结构]]：Google 后台自动登录易点到隐藏/外层元素，需先检查可见结构（用浏览器自动化操作 Google 登录或二次验证时）
 - [[ego-browser-需先安装-cli-可用于操作-chrome-商店后台]]：ego-browser 需先安装，CLI 可用于操作 Chrome 商店后台（准备用 ego 浏览器上架或操作 Google 后台时）
+- [[chrome-网上应用店上架操作要点]]：Chrome 网上应用店上架操作要点（更新扩展版本或再次上架前）
