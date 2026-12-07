@@ -293,6 +293,7 @@
   }
 
   function onInput() {
+    syncTitleFromHtml();
     const n = textarea.value.length;
     countEl.textContent = n ? `${n.toLocaleString()} 字符` : '0 字符';
     clearTimeout(previewTimer);
@@ -332,6 +333,55 @@
     doc.querySelectorAll('script, meta, link, title, base').forEach((n) => n.remove());
     const body = doc.body || doc.documentElement;
     return body ? body.innerHTML.trim() : src;
+  }
+
+  function extractTitle(raw) {
+    const src = String(raw || '').trim();
+    if (!src) return '';
+    const doc = new DOMParser().parseFromString(src, 'text/html');
+    const cand = doc.querySelector('title') || doc.querySelector('h1');
+    if (!cand) return '';
+    return (cand.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 64);
+  }
+
+  function removeHeading(raw, title) {
+    const doc = new DOMParser().parseFromString(String(raw || ''), 'text/html');
+    const head = [...doc.querySelectorAll('h1, h2')].find(
+      (x) => (x.textContent || '').replace(/\s+/g, ' ').trim() === title
+    );
+    if (!head) return '';
+    head.remove();
+    doc.querySelectorAll('script, meta, link, title, base').forEach((n) => n.remove());
+    return doc.body ? doc.body.innerHTML.trim() : '';
+  }
+
+  function syncTitleFromHtml() {
+    if (titleTouched) return;
+    const t = extractTitle(textarea.value);
+    titleInput.value = t;
+    if (t && !titleUseTouched) titleUse.checked = true;
+  }
+
+  // 与壹伴同样的写法：富文本标题先设 innerText，再补键盘/输入事件
+  function setArticleTitle(title) {
+    const rich = document.querySelector('.title-editor-overlay [name="title"] [contenteditable="true"]');
+    const legacy = document.querySelector('#title');
+    const fire = (el, type) => el.dispatchEvent(new KeyboardEvent(type, { bubbles: true }));
+
+    if (rich) {
+      rich.innerText = title;
+      fire(rich, 'keydown'); fire(rich, 'keypress'); fire(rich, 'keyup');
+      rich.dispatchEvent(new Event('input', { bubbles: true }));
+      return 'rich';
+    }
+    if (legacy) {
+      fire(legacy, 'keydown'); fire(legacy, 'keypress');
+      legacy.value = title;
+      fire(legacy, 'keyup');
+      legacy.dispatchEvent(new Event('input', { bubbles: true }));
+      return 'legacy';
+    }
+    return 'none';
   }
 
   function previewDoc(html) {
@@ -457,12 +507,24 @@
     const content = extractBody(raw);
     if (!content) { toast('这段内容里没有可导入的正文', true); return; }
 
+    const title = titleInput.value.trim();
+    const useTitle = titleUse.checked && !!title;
+
     const btn = shadow.querySelector('.primary');
     btn.disabled = true;
     btn.textContent = '正在替换…';
     try {
-      const how = await setArticleContent(content);
-      toast(how === 'paste' ? '已替换正文（兼容模式）' : '已替换正文');
+      let titleHow = 'skip';
+      if (useTitle) {
+        const body = titleStrip.checked ? (removeHeading(raw, title) || content) : content;
+        titleHow = setArticleTitle(title);
+        const how = await setArticleContent(body);
+        if (how === 'paste') titleHow = titleHow === 'none' ? 'none' : titleHow;
+        toast(titleHow === 'none' ? '已替换正文（没找到标题输入框）' : (how === 'paste' ? '已替换正文和标题（兼容模式）' : '已替换正文和标题'));
+      } else {
+        const how = await setArticleContent(content);
+        toast(how === 'paste' ? '已替换正文（兼容模式）' : '已替换正文');
+      }
       setTimeout(close, 650);
     } catch (e) {
       toast('替换失败：' + (e && e.message ? e.message : e), true);
