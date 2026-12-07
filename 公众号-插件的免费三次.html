@@ -100,7 +100,7 @@
 
 <p style="margin:0 0 18px;">这纯粹是在我的电脑上，往输入框里贴段文本而已，连他们家一分钱服务器流量都没吃，凭啥卡我 3 次收我保护费？</p>
 
-<!-- 交互组件 2：真正的黑客控制台逐行打 Log 注入动画 -->
+<!-- 交互组件 2：真正的黑客控制台 0.5s 注入干净输出 -->
 <section style="margin:30px 0 10px;text-align:center;">
 <svg viewBox="0 0 340 300" width="100%" style="max-width:340px;background:#0d1117;border:1px solid #30363d;border-radius:10px;display:inline-block;overflow:hidden;">
   <!-- 控制台顶部窗口栏 -->
@@ -115,47 +115,34 @@
   <text x="24" y="58" font-size="11" fill="#f85149" font-family="monospace">⚠ [STATUS] freeUseCount: 0 | isVip: false</text>
   <text x="24" y="76" font-size="11" fill="#ff7b72" font-family="monospace">🔒 插入拦截：免费次数已用完，请充值 VIP</text>
 
-  <!-- 注入按钮（点击触发连串打 Log 动画） -->
+  <!-- 注入按钮（点击后变绿） -->
   <g style="cursor:pointer;">
     <rect x="50" y="98" width="240" height="34" rx="17" fill="#1f6feb"/>
     <text x="170" y="120" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold" font-family="monospace">⚡ 执行 unlock.js [敲回车注入]</text>
     <set attributeName="fill" to="#238636" begin="click" fill="freeze"/>
   </g>
 
-  <!-- 终端 Log 滚动展示区 -->
+  <!-- 终端 Log 滚动展示区底板 -->
   <rect x="14" y="142" width="312" height="146" rx="6" fill="#030712" stroke="#1f2937"/>
-  <text x="24" y="162" font-size="11" fill="#4b5563" font-family="monospace">&gt; 等待用户输入指令...</text>
 
-  <!-- Log 1 (0.1s)：定位 React Fiber 组件 -->
-  <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click+0.1s" from="0" to="1" dur="0.05s" fill="freeze"/>
-    <text x="24" y="162" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [1/4] 定位 React Fiber 弹窗实例... OK</text>
+  <!-- 初始占位提示（点击后 0.5s 消失） -->
+  <g>
+    <animate attributeName="opacity" begin="click+0.5s" from="1" to="0" dur="0.01s" fill="freeze"/>
+    <text x="24" y="170" font-size="11" fill="#4b5563" font-family="monospace">&gt; 等待用户回车注入指令...</text>
   </g>
 
-  <!-- Log 2 (0.4s)：劫持 setState 覆写内存 -->
+  <!-- 0.5s 后整齐清晰输出（彻底干掉文字重叠） -->
   <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click+0.4s" from="0" to="1" dur="0.05s" fill="freeze"/>
-    <text x="24" y="182" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [2/4] Hook inst.setState: 内存覆写完成</text>
-  </g>
+    <animate attributeName="fill-opacity" begin="click+0.5s" from="0" to="1" dur="0.1s" fill="freeze"/>
+    <text x="24" y="166" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [1/4] 定位 React Fiber 弹窗实例... OK</text>
+    <text x="24" y="186" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [2/4] Hook inst.setState: 内存覆写完成</text>
+    <text x="24" y="206" font-size="11" fill="#e3b341" font-family="monospace">&gt; [3/4] 拦截服务端返回: 强行丢弃 count=0</text>
+    <text x="24" y="226" font-size="11" fill="#3fb950" font-weight="bold" font-family="monospace">&gt; [4/4] 注入成功！isVip=true, count=9999</text>
 
-  <!-- Log 3 (0.7s)：拦截丢弃服务端 0 次响应 -->
-  <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click+0.7s" from="0" to="1" dur="0.05s" fill="freeze"/>
-    <text x="24" y="202" font-size="11" fill="#e3b341" font-family="monospace">&gt; [3/4] 拦截服务端返回: 强行丢弃 count=0</text>
-  </g>
-
-  <!-- Log 4 (1.0s)：注入成功，闪电绿高亮 -->
-  <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click+1.0s" from="0" to="1" dur="0.05s" fill="freeze"/>
-    <text x="24" y="222" font-size="11" fill="#3fb950" font-weight="bold" font-family="monospace">&gt; [4/4] 注入成功！isVip=true, count=9999</text>
-  </g>
-
-  <!-- 最终 VIP 弹窗大通告 (1.2s 出炉) -->
-  <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click+1.2s" from="0" to="1" dur="0.15s" fill="freeze"/>
-    <rect x="24" y="234" width="292" height="44" rx="4" fill="#042612" stroke="#238636"/>
-    <text x="170" y="252" text-anchor="middle" font-size="11" fill="#7ee787" font-weight="bold" font-family="monospace">🎉 限制已击穿！编辑源代码不限次生效</text>
-    <text x="170" y="268" text-anchor="middle" font-size="10" fill="#a3e635" font-family="monospace">弹窗小灰字消失 | 点插入不再弹 VIP</text>
+    <!-- 底部大成功通告 -->
+    <rect x="22" y="238" width="296" height="42" rx="4" fill="#042612" stroke="#238636"/>
+    <text x="170" y="255" text-anchor="middle" font-size="11" fill="#7ee787" font-weight="bold" font-family="monospace">🎉 限制已击穿！编辑源代码不限次生效</text>
+    <text x="170" y="271" text-anchor="middle" font-size="10" fill="#a3e635" font-family="monospace">弹窗小灰字消失 | 点插入不再弹 VIP</text>
   </g>
 </svg>
 </section>
