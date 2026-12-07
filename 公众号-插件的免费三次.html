@@ -100,40 +100,42 @@
 
 <p style="margin:0 0 18px;">这纯粹是在我的电脑上，往输入框里贴段文本而已，连他们家一分钱服务器流量都没吃，凭啥卡我 3 次收我保护费？</p>
 
-<!-- 交互组件 2：拆解前端收费逻辑 -->
+<!-- 交互组件 2：还原控制台破解真实场景 -->
 <section style="margin:30px 0 10px;text-align:center;">
-<svg viewBox="0 0 340 160" width="100%" style="max-width:340px;background:#fcfcfd;border:1px solid #e4e7ed;border-radius:10px;display:inline-block;">
-  <text x="170" y="24" text-anchor="middle" font-size="13" fill="#666" font-weight="bold">👉 点「强行放行」，看看限制是怎么没的</text>
+<svg viewBox="0 0 340 220" width="100%" style="max-width:340px;background:#1e1e24;border:1px solid #333842;border-radius:10px;display:inline-block;">
+  <!-- 控制台顶部窗口栏 -->
+  <rect x="0" y="0" width="340" height="30" rx="10" fill="#282c34"/>
+  <circle cx="16" cy="15" r="4" fill="#e06c75"/>
+  <circle cx="28" cy="15" r="4" fill="#e5c07b"/>
+  <circle cx="40" cy="15" r="4" fill="#98c379"/>
+  <text x="170" y="20" text-anchor="middle" font-size="11" fill="#abb2bf" font-family="monospace">Console - 壹伴弹窗拦截</text>
 
-  <!-- 流程方块 -->
-  <rect x="20" y="45" width="80" height="42" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <text x="60" y="64" text-anchor="middle" font-size="11" fill="#475569">服务端</text>
-  <text x="60" y="78" text-anchor="middle" font-size="10" fill="#94a3b8">回传 free:0</text>
+  <!-- 初始状态：卡在 0 次要 VIP -->
+  <rect x="18" y="44" width="304" height="66" rx="6" fill="#2c2226" stroke="#e06c75" stroke-dasharray="3 3"/>
+  <text x="32" y="68" font-size="12" fill="#e06c75" font-family="monospace">⚠ freeUseCount: 0 | isVip: false</text>
+  <text x="32" y="94" font-size="12" fill="#fff" font-family="monospace">弹窗拦截：免费次数用完，请升级 VIP</text>
 
-  <rect x="130" y="45" width="80" height="42" rx="6" fill="#fff1f2" stroke="#fda4af"/>
-  <text x="170" y="64" text-anchor="middle" font-size="11" fill="#e11d48">浏览器前端</text>
-  <text x="170" y="78" text-anchor="middle" font-size="10" fill="#e11d48">js 弹窗拦截 🚫</text>
-
-  <rect x="240" y="45" width="80" height="42" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="280" y="64" text-anchor="middle" font-size="11" fill="#16a34a">微信编辑器</text>
-  <text x="280" y="78" text-anchor="middle" font-size="10" fill="#16a34a">写进正文</text>
-
-  <!-- 交互按钮 -->
+  <!-- 模拟回车按钮 -->
   <g style="cursor:pointer;">
-    <rect x="110" y="105" width="120" height="34" rx="17" fill="#2f6bff"/>
-    <text x="170" y="127" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">⚡ 点我改写状态</text>
+    <rect x="70" y="124" width="200" height="34" rx="6" fill="#2f6bff"/>
+    <text x="170" y="146" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold" font-family="monospace">&gt; 执行 unlock() [敲回车]</text>
     <set attributeName="fill" to="#12a150" begin="click" fill="freeze"/>
   </g>
+  <text x="170" y="174" text-anchor="middle" font-size="11" fill="#6c7891">👆 点击按钮，在控制台强行注入一行代码</text>
 
-  <!-- 点击后提示 -->
+  <!-- 执行后的结果盖上去 -->
   <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click" from="0" to="1" dur="0.2s" fill="freeze"/>
-    <rect x="20" y="45" width="300" height="42" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
-    <text x="170" y="70" text-anchor="middle" font-size="12" fill="#15803d" font-weight="bold">拦截代码被跳过：正文直接写入成功！</text>
+    <animate attributeName="fill-opacity" begin="click" from="0" to="1" dur="0.15s" fill="freeze"/>
+    <rect x="18" y="44" width="304" height="66" rx="6" fill="#1b2b22" stroke="#98c379"/>
+    <text x="32" y="68" font-size="12" fill="#98c379" font-family="monospace">✔ freeUseCount: 9999 | isVip: true</text>
+    <text x="32" y="94" font-size="12" fill="#fff" font-family="monospace">弹窗：[壹伴解锁] 限制已清除，可无限插入</text>
+    
+    <rect x="18" y="184" width="304" height="26" rx="4" fill="#233529"/>
+    <text x="170" y="201" text-anchor="middle" font-size="11" fill="#98c379">🎉 看懂没？改个变量，拦截框当场就没了！</text>
   </g>
 </svg>
 </section>
-<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（看懂没？限制是纯前端的，改个状态就放行了）</p>
+<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（直接在微信里戳一下「敲回车」，亲眼看看限制是怎么被秒解的）</p>
 
 <p style="margin:0 0 18px;">我顺手按 F12 扒开它的插件脚本。</p>
 
@@ -240,7 +242,7 @@
 <p style="margin:0;">▸ 怎么判断 AI 到底有没有做对？用验收思维防忽悠</p>
 </section>
 <p style="margin:0 0 10px;font-size:15px;color:#333;">觉得有用就点个关注，身边有被微信排版折磨的朋友，欢迎顺手转发给他！</p>
-<p style="margin:0;font-size:15px;color:#2f6bff;font-weight:bold;">你在用微信排版或者指挥 AI 做东西时，还被哪些奇葩限制恶心过？评论区咱们一块喷一喷！</p>
+<p style="margin:0;font-size:15px;color:#2f6bff;font-weight:bold;">你在用微信排版或者指挥 AI 做东西时，还被哪些奇葩限制恶心过？评论区咱们一块聊聊！</p>
 </section>
 
 </section>
