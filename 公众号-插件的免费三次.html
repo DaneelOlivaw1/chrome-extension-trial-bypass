@@ -100,42 +100,66 @@
 
 <p style="margin:0 0 18px;">这纯粹是在我的电脑上，往输入框里贴段文本而已，连他们家一分钱服务器流量都没吃，凭啥卡我 3 次收我保护费？</p>
 
-<!-- 交互组件 2：还原控制台破解真实场景 -->
+<!-- 交互组件 2：真正的黑客控制台逐行打 Log 注入动画 -->
 <section style="margin:30px 0 10px;text-align:center;">
-<svg viewBox="0 0 340 220" width="100%" style="max-width:340px;background:#1e1e24;border:1px solid #333842;border-radius:10px;display:inline-block;">
+<svg viewBox="0 0 340 300" width="100%" style="max-width:340px;background:#0d1117;border:1px solid #30363d;border-radius:10px;display:inline-block;overflow:hidden;">
   <!-- 控制台顶部窗口栏 -->
-  <rect x="0" y="0" width="340" height="30" rx="10" fill="#282c34"/>
-  <circle cx="16" cy="15" r="4" fill="#e06c75"/>
-  <circle cx="28" cy="15" r="4" fill="#e5c07b"/>
-  <circle cx="40" cy="15" r="4" fill="#98c379"/>
-  <text x="170" y="20" text-anchor="middle" font-size="11" fill="#abb2bf" font-family="monospace">Console - 壹伴弹窗拦截</text>
+  <rect x="0" y="0" width="340" height="30" fill="#161b22"/>
+  <circle cx="16" cy="15" r="4.5" fill="#ff5f56"/>
+  <circle cx="30" cy="15" r="4.5" fill="#ffbd2e"/>
+  <circle cx="44" cy="15" r="4.5" fill="#27c93f"/>
+  <text x="170" y="20" text-anchor="middle" font-size="11" fill="#8b949e" font-family="monospace">Console - DevTools / Memory Inject</text>
 
   <!-- 初始状态：卡在 0 次要 VIP -->
-  <rect x="18" y="44" width="304" height="66" rx="6" fill="#2c2226" stroke="#e06c75" stroke-dasharray="3 3"/>
-  <text x="32" y="68" font-size="12" fill="#e06c75" font-family="monospace">⚠ freeUseCount: 0 | isVip: false</text>
-  <text x="32" y="94" font-size="12" fill="#fff" font-family="monospace">弹窗拦截：免费次数用完，请升级 VIP</text>
+  <rect x="14" y="40" width="312" height="48" rx="6" fill="#211215" stroke="#f85149" stroke-width="1.2"/>
+  <text x="24" y="58" font-size="11" fill="#f85149" font-family="monospace">⚠ [STATUS] freeUseCount: 0 | isVip: false</text>
+  <text x="24" y="76" font-size="11" fill="#ff7b72" font-family="monospace">🔒 插入拦截：免费次数已用完，请充值 VIP</text>
 
-  <!-- 模拟回车按钮 -->
+  <!-- 注入按钮（点击触发连串打 Log 动画） -->
   <g style="cursor:pointer;">
-    <rect x="70" y="124" width="200" height="34" rx="6" fill="#2f6bff"/>
-    <text x="170" y="146" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold" font-family="monospace">&gt; 执行 unlock() [敲回车]</text>
-    <set attributeName="fill" to="#12a150" begin="click" fill="freeze"/>
+    <rect x="50" y="98" width="240" height="34" rx="17" fill="#1f6feb"/>
+    <text x="170" y="120" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold" font-family="monospace">⚡ 执行 unlock.js [敲回车注入]</text>
+    <set attributeName="fill" to="#238636" begin="click" fill="freeze"/>
   </g>
-  <text x="170" y="174" text-anchor="middle" font-size="11" fill="#6c7891">👆 点击按钮，在控制台强行注入一行代码</text>
 
-  <!-- 执行后的结果盖上去 -->
+  <!-- 终端 Log 滚动展示区 -->
+  <rect x="14" y="142" width="312" height="146" rx="6" fill="#030712" stroke="#1f2937"/>
+  <text x="24" y="162" font-size="11" fill="#4b5563" font-family="monospace">&gt; 等待用户输入指令...</text>
+
+  <!-- Log 1 (0.1s)：定位 React Fiber 组件 -->
   <g fill-opacity="0">
-    <animate attributeName="fill-opacity" begin="click" from="0" to="1" dur="0.15s" fill="freeze"/>
-    <rect x="18" y="44" width="304" height="66" rx="6" fill="#1b2b22" stroke="#98c379"/>
-    <text x="32" y="68" font-size="12" fill="#98c379" font-family="monospace">✔ freeUseCount: 9999 | isVip: true</text>
-    <text x="32" y="94" font-size="12" fill="#fff" font-family="monospace">弹窗：[壹伴解锁] 限制已清除，可无限插入</text>
-    
-    <rect x="18" y="184" width="304" height="26" rx="4" fill="#233529"/>
-    <text x="170" y="201" text-anchor="middle" font-size="11" fill="#98c379">🎉 看懂没？改个变量，拦截框当场就没了！</text>
+    <animate attributeName="fill-opacity" begin="click+0.1s" from="0" to="1" dur="0.05s" fill="freeze"/>
+    <text x="24" y="162" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [1/4] 定位 React Fiber 弹窗实例... OK</text>
+  </g>
+
+  <!-- Log 2 (0.4s)：劫持 setState 覆写内存 -->
+  <g fill-opacity="0">
+    <animate attributeName="fill-opacity" begin="click+0.4s" from="0" to="1" dur="0.05s" fill="freeze"/>
+    <text x="24" y="182" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [2/4] Hook inst.setState: 内存覆写完成</text>
+  </g>
+
+  <!-- Log 3 (0.7s)：拦截丢弃服务端 0 次响应 -->
+  <g fill-opacity="0">
+    <animate attributeName="fill-opacity" begin="click+0.7s" from="0" to="1" dur="0.05s" fill="freeze"/>
+    <text x="24" y="202" font-size="11" fill="#e3b341" font-family="monospace">&gt; [3/4] 拦截服务端返回: 强行丢弃 count=0</text>
+  </g>
+
+  <!-- Log 4 (1.0s)：注入成功，闪电绿高亮 -->
+  <g fill-opacity="0">
+    <animate attributeName="fill-opacity" begin="click+1.0s" from="0" to="1" dur="0.05s" fill="freeze"/>
+    <text x="24" y="222" font-size="11" fill="#3fb950" font-weight="bold" font-family="monospace">&gt; [4/4] 注入成功！isVip=true, count=9999</text>
+  </g>
+
+  <!-- 最终 VIP 弹窗大通告 (1.2s 出炉) -->
+  <g fill-opacity="0">
+    <animate attributeName="fill-opacity" begin="click+1.2s" from="0" to="1" dur="0.15s" fill="freeze"/>
+    <rect x="24" y="234" width="292" height="44" rx="4" fill="#042612" stroke="#238636"/>
+    <text x="170" y="252" text-anchor="middle" font-size="11" fill="#7ee787" font-weight="bold" font-family="monospace">🎉 限制已击穿！编辑源代码不限次生效</text>
+    <text x="170" y="268" text-anchor="middle" font-size="10" fill="#a3e635" font-family="monospace">弹窗小灰字消失 | 点插入不再弹 VIP</text>
   </g>
 </svg>
 </section>
-<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（直接在微信里戳一下「敲回车」，亲眼看看限制是怎么被秒解的）</p>
+<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（戳一下「敲回车注入」，亲眼看代码是怎样一行行打 Log 破掉限制的）</p>
 
 <p style="margin:0 0 18px;">我顺手按 F12 扒开它的插件脚本。</p>
 
@@ -184,16 +208,18 @@
 <p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（界面极其简单：左边贴代码，右边看预览，草稿关掉还在）</p>
 
 <section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
-<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">已经通过官方审核，直接在 Chrome 商店免费领</p>
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">官方审核过了！直接去 Chrome 商店免费领</p>
 </section>
 
 <p style="margin:0 0 18px;">之前自己用离线包装，新版 Chrome 天天报「CRX 缺少商店签名」，还得开开发者模式，太烦了。</p>
 
-<p style="margin:0 0 18px;">我索性花 5 美刀注册了个开发者账号，提交给了 Google 官方应用店。</p>
+<p style="margin:0 0 18px;">我一想，既然都做出来了，为了方便兄弟们直接用，我干脆自己掏了 5 美刀注册了个开发者账号，直接上架到了 Google 官方应用店。</p>
 
-<p style="margin:0 0 18px;">前几天官方审核正式通过了！</p>
+<p style="margin:0 0 18px;">完全免费，代码开源，就是送给各位公众号运营和写文章的兄弟们白嫖的！</p>
 
-<p style="margin:0 0 18px;">现在大家完全不需要折腾任何代码，也不用开什么开发者模式，点一下就能装。</p>
+<p style="margin:0 0 18px;">前几天官方审核正式通过了。</p>
+
+<p style="margin:0 0 18px;">现在大家完全不需要折腾任何复杂代码，也不用开什么开发者模式，点一下就能装。</p>
 
 <section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px 16px 8px;margin:0 0 20px;">
 <p style="margin:0 0 12px;font-weight:bold;color:#1e293b;font-size:16px;">🛠️ 安装与使用教程（只需 1 分钟）：</p>
