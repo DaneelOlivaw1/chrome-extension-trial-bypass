@@ -17,9 +17,9 @@
 
 ## 给客户安装（下载即用）
 
-> 已提交 Chrome 网上应用店，状态「审核中」。通过后客户可以直接从商店安装：
+> 已上架 Chrome 网上应用店（2026-12-07 通过审核），客户可直接从商店安装：
 > https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf
-> 审核期间先用下面的解压加载方式。
+> 商店装不上时，再用下面的解压加载方式。
 
 到 GitHub **Releases** 下载 `wx-html-importer-x.y.z.zip`，解压到固定目录，然后在 `chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」选这个文件夹。
 

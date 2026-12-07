@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 写的 HTML，公众号贴不进去，我做了个插件</title>
+</head>
+<body style="margin:0;background:#f2f2f2;">
+<!-- 复制说明：浏览器打开本文件，从上面的系列介绍一直选到文末，粘贴进公众号编辑器。样式全是内联的。界面截图在 docs/dialog.png，粘贴后如果没带过去，手动上传一次即可。商店链接建议放文末「阅读原文」。 -->
+<section style="max-width:677px;margin:0 auto;background:#fff;padding:24px 18px 40px;font-size:16px;line-height:1.85;color:#333;letter-spacing:0.5px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">
+
+<section style="border-left:4px solid #2f6bff;background:#f4f7ff;padding:12px 14px;margin-bottom:28px;font-size:14px;color:#555;">
+<p style="margin:0;font-weight:bold;color:#2f6bff;">AI 编程必修课 · 番外篇</p>
+<p style="margin:6px 0 0;">不教你写代码，只讲软件工程中最关键的知识。那些你不必亲手实现，但必须理解的东西。让你用最少的学习成本，更好地指挥 AI 创造软件。</p>
+</section>
+
+<h1 style="font-size:22px;line-height:1.5;margin:0 0 28px;color:#111;">AI 写的 HTML，公众号贴不进去，我做了个插件</h1>
+
+<p style="margin:0 0 18px;">大家好，我是春秋。</p>
+<p style="margin:0 0 18px;">先说为啥要折腾这件事。</p>
+<p style="margin:0 0 18px;">我这个号写的东西多是讲原理的，光靠字讲不明白，得有图。有的地方最好的图是能点一下的，点一下才看得出前后的区别。</p>
+<p style="margin:0 0 18px;">现在让 AI 把一篇东西做成能点的图，它最快的产物就是 HTML。写样式、画图、加交互，它顺手就来。</p>
+<p style="margin:0 0 18px;">卡在最后一步。公众号编辑器不吃这个东西。</p>
+<p style="margin:0 0 18px;">大部分编辑器只认 Markdown 和图文，md 导进去，图片和 SVG 交互组件基本留不住，剩下一堆干巴巴的字。</p>
+<p style="margin:0 0 18px;">上一篇就是。那两张图在浏览器里点得动，粘进公众号的预览里，点不动了。</p>
+<p style="margin:0 0 18px;">可公众号正文本来就是 HTML 渲染出来的。只要能把自己写的 HTML 塞进正文，图、样式、能点的组件就都能在。</p>
+<p style="margin:0 0 18px;">我就是去找这个入口，然后被一个插件卡住了三次。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">这个入口，只让进三次</p>
+</section>
+
+<p style="margin:0 0 18px;">找了一圈，能用的是壹伴插件的「编辑源代码」。点开是个弹窗，里面能贴代码，贴完插进文章。</p>
+<p style="margin:0 0 18px;">弹窗底下有一行小灰字，写着可免费使用 3 次。</p>
+<p style="margin:0 0 18px;">我用的次数不多，隔几天贴一次，一个月才用满三次。</p>
+<p style="margin:0 0 18px;">第四次点开，那行字变成「可免费使用 0 次，升级后不限制」，插之前先弹个升级框。</p>
+<p style="margin:0 0 18px;">当时我就在想，这功能又不联网，代码是塞进我自己的草稿里，它凭啥拦我。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">限制挂在网页上，没挂在服务器上</p>
+</section>
+
+<p style="margin:0 0 18px;">我就把插件拆开看了看。</p>
+<p style="margin:0 0 18px;">Chrome 的插件装在自己电脑上，就是一堆文件。找到壹伴的目录，把里面的脚本解开，搜「剩余次数」。</p>
+<p style="margin:0 0 18px;">很快就摸到判断的地方了。三个值管这事。一个说这功能免不免费，一个说是不是会员，一个记着还剩几次。</p>
+<p style="margin:0 0 18px;">最要紧的是头一个，它是插件启动时从服务端拉下来的。配置说「不免费」，编辑器就先看一眼剩余次数，没了就拦住。</p>
+<p style="margin:0 0 18px;">可最后把代码写进正文这个动作，还是在自己电脑上做的，没经过它家的服务器。</p>
+<p style="margin:0 0 18px;">所以拦人的那一步就在网页里，改掉它，限制就没了。</p>
+
+<section style="margin:20px 0;text-align:center;">
+<svg viewBox="0 0 360 128" width="100%" style="max-width:360px;background:#fff;border:1px solid #eee;border-radius:8px;">
+  <text x="180" y="22" text-anchor="middle" font-size="12" fill="#999">拦人的判断在中间那个盒子里</text>
+  <rect x="8" y="46" width="96" height="46" rx="6" fill="#f7f7f7" stroke="#ccc"/>
+  <text x="56" y="65" text-anchor="middle" font-size="12" fill="#888">服务端</text>
+  <text x="56" y="82" text-anchor="middle" font-size="11" fill="#aaa">下发配置</text>
+  <rect x="132" y="46" width="96" height="46" rx="6" fill="#fff0f0" stroke="#e5484d" stroke-width="2"/>
+  <text x="180" y="65" text-anchor="middle" font-size="12" fill="#e5484d">网页判断</text>
+  <text x="180" y="82" text-anchor="middle" font-size="11" fill="#e5484d">还剩几次</text>
+  <rect x="256" y="46" width="96" height="46" rx="6" fill="#eefaf2" stroke="#12a150"/>
+  <text x="304" y="65" text-anchor="middle" font-size="12" fill="#12a150">自己电脑</text>
+  <text x="304" y="82" text-anchor="middle" font-size="11" fill="#888">塞进正文</text>
+  <line x1="104" y1="69" x2="132" y2="69" stroke="#ccc" stroke-width="2"/>
+  <line x1="228" y1="69" x2="256" y2="69" stroke="#12a150" stroke-width="2"/>
+  <text x="180" y="116" text-anchor="middle" font-size="12" fill="#e5484d">改这一处，限制就没了</text>
+</svg>
+</section>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">改掉那一处判断</p>
+</section>
+
+<p style="margin:0 0 18px;">在公众号编辑页按 F12，打开控制台，粘一段代码，回车。</p>
+<p style="margin:0 0 18px;">控制台里跳出绿色提示，说改好了。</p>
+<p style="margin:0 0 18px;">再点「编辑源代码」，那行次数没了，插入也正常回传。</p>
+<p style="margin:0 0 18px;">改了其实就一个值，把会员那个标记改成「是」，再把它后面所有重新赋值的地方按住，服务端回什么都不管用。</p>
+<p style="margin:0 0 18px;">舒服了。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">它一更新，白改</p>
+</section>
+
+<p style="margin:0 0 18px;">过了些天，壹伴更新了版本。脚本对不上，次数又回来了。</p>
+<p style="margin:0 0 18px;">得重新拆包，重新找那段判断，重新写一遍。</p>
+<p style="margin:0 0 18px;">就这点事，tm 的每更新一次就得重来一回。</p>
+<p style="margin:0 0 18px;">改别人的东西不难，难的是人家一改版，自己就得跟着改。</p>
+<p style="margin:0 0 18px;">而我要的从来没变过，就是把一段 HTML 放进正文。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">那就自己做一个</p>
+</section>
+
+<p style="margin:0 0 18px;">周末我把这句话丢给 AI，让它写个 Chrome 扩展。需求我提，验收我做，代码它写。</p>
+<p style="margin:0 0 18px;">出来的东西很简单。编辑页右下角一个绿按钮，写着「导入 HTML」。</p>
+<p style="margin:0 0 18px;">点开是个弹窗，左边贴代码，右边实时预览，脚本自动去掉，只留正文和样式。</p>
+<p style="margin:0 0 18px;">也能直接导入 .html 文件，或者把文件拖进去。</p>
+<p style="margin:0 0 18px;">点「替换正文」，整篇正文被换掉，不满意就 ⌘ 加 Z 撤销。草稿存在本机，关掉页面再打开还在。</p>
+
+<section style="margin:22px 0 10px;text-align:center;">
+<img src="docs/dialog.png" alt="导入 HTML 的弹窗" style="width:100%;max-width:100%;border:1px solid #eee;border-radius:8px;display:block;">
+</section>
+<p style="font-size:13px;color:#999;text-align:center;margin:0 0 18px;">左边贴代码，右边看效果</p>
+
+<p style="margin:0 0 18px;">写正文这步没走模拟粘贴。公众号编辑器自己有个接口，叫 mp_editor_set_content，壹伴用的也是它。接口调不通才退回模拟粘贴，两条路都试过，都能写进去。</p>
+<p style="margin:0 0 18px;">这样 AI 写出来的 HTML 能原样进到草稿里，能点的图还是能点。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">装它，一共五步</p>
+</section>
+
+<p style="margin:0 0 18px;">12 月 4 号提交的商店审核，前几天过了。现在商店里能直接装，不用开发者模式。</p>
+<p style="margin:0 0 18px;">商店链接我放在文末的「阅读原文」里，也可以在网上应用店搜「公众号 HTML 导入」。</p>
+
+<section style="background:#fafafa;border-radius:8px;padding:16px 16px 6px;margin:0 0 18px;font-size:15px;line-height:1.9;">
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#2f6bff;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">1</span>在电脑的 Chrome 里打开商店那一页。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#2f6bff;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">2</span>点页面右上角蓝色的「添加至 Chrome」。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#2f6bff;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">3</span>浏览器弹出一个小窗，点「添加扩展程序」，等一两秒，提示已添加。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#2f6bff;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">4</span>地址栏右边有个拼图形状的图标，点开，找到「公众号 HTML 导入」，点它后面的图钉固定到工具栏。不固定也能用，就是每次多两步。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#2f6bff;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">5</span>打开公众号后台，新建一篇图文，进到编辑页。</p>
+</section>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">用它，也是五步</p>
+</section>
+
+<p style="margin:0 0 18px;">页面右下角会出现一个绿色的「导入 HTML」按钮。没看到就刷新一下页面，等编辑器加载完。</p>
+
+<section style="background:#fafafa;border-radius:8px;padding:16px 16px 6px;margin:0 0 18px;font-size:15px;line-height:1.9;">
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#12a150;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">1</span>点按钮，弹窗出来。左边那一栏贴 HTML。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#12a150;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">2</span>手里是文件的话，点右上角「导入 .html」，或者直接把 .html 文件拖进弹窗。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#12a150;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">3</span>右边是预览，脚本会被去掉，只留正文和样式。这会儿先把版式看一遍，尤其看图片和间距。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#12a150;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">4</span>点「替换正文」，或者按 ⌘ 加回车。弹窗提示已替换，正文就换好了。</p>
+<p style="margin:0 0 14px;"><span style="display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;background:#12a150;color:#fff;border-radius:10px;font-size:12px;margin-right:8px;">5</span>不满意按 ⌘ 加 Z，退回原来那版。</p>
+</section>
+
+<p style="margin:0 0 18px;">这东西只换正文。标题、作者、封面、摘要都得自己填。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">几个会用上的细节</p>
+</section>
+
+<section style="background:#fafafa;border-radius:8px;padding:16px 16px 4px;margin:0 0 18px;font-size:15px;">
+<p style="margin:0 0 12px;">▸ 按钮不出来，先确认在「图文编辑」页，不是文章列表页，再刷新一次。</p>
+<p style="margin:0 0 12px;">▸ 只支持新版块编辑器。老式的编辑页不显示按钮。</p>
+<p style="margin:0 0 12px;">▸ 贴进去的标签微信会再筛一遍，跟手动粘贴一个规矩，所以预览必看。</p>
+<p style="margin:0 0 12px;">▸ 草稿存在自己电脑上，换电脑要重新贴。</p>
+<p style="margin:0 0 12px;">▸ 商店装不上的话，GitHub 上有 zip，解压以后在 chrome://extensions 里开开发者模式加载。</p>
+</section>
+
+<p style="margin:0 0 18px;">开发模式那条路我一开始想过用 crx 打包，让大家拖着装，结果新版 Chrome 直接拒绝，理由是这包没在商店签名。Chrome 75 以后只认商店签过的包，所以那条路现在只当备选。</p>
+
+<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
+<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">现在这东西是什么样</p>
+</section>
+
+<section style="background:#fafafa;border-radius:8px;padding:16px 16px 4px;margin:0 0 18px;font-size:15px;">
+<p style="margin:0 0 12px;">▸ 只在公众号后台那个域名下跑，别的网站不碰。</p>
+<p style="margin:0 0 12px;">▸ 全部在本机处理，不往任何服务器发东西。</p>
+<p style="margin:0 0 12px;">▸ 免费，没有次数限制，也不需要登录。</p>
+<p style="margin:0 0 12px;">▸ 代码在 GitHub 上公开，装法和排错都写在说明里，搜 DaneelOlivaw1 就能找到。</p>
+</section>
+
+<p style="margin:0 0 18px;">这东西不是给所有人的。天天排版、老要贴自己 HTML 的人有用，偶尔写一篇的，用那三次也够。</p>
+<p style="margin:0 0 18px;">我是第三种，懒得每个月盯着别人家版本改一次。</p>
+
+<section style="margin-top:40px;background:#f4f7ff;border-radius:10px;padding:20px 18px;text-align:center;">
+<p style="margin:0 0 10px;font-size:17px;font-weight:bold;color:#2f6bff;">AI 编程必修课，持续更新</p>
+<p style="margin:0 0 14px;font-size:15px;color:#555;">这个系列写给不会编程、但在用 AI 做软件的朋友。<br>每篇讲一块软件工程的知识，让咱们指挥 AI 的时候心里有数。</p>
+<section style="background:#fff;border-radius:8px;padding:10px 14px;margin:0 0 14px;text-align:left;font-size:14px;color:#555;line-height:1.9;">
+<p style="margin:0;color:#999;">接下来会讲</p>
+<p style="margin:0;">▸ AI 改坏了怎么恢复，聊 Git 和版本管理</p>
+<p style="margin:0;">▸ 软件的数据存在哪，聊数据库</p>
+<p style="margin:0;">▸ 咋判断 AI 真的做对了，聊测试</p>
+<p style="margin:0;">▸ 密钥和权限，聊怎么防数据泄露</p>
+</section>
+<p style="margin:0 0 10px;font-size:15px;color:#333;">想看后面几课，点个关注。<br>身边有朋友在用 AI 做软件，可以转给他。</p>
+<p style="margin:0;font-size:15px;color:#333;">你排一篇公众号，最花时间的是哪一步？评论区聊聊。</p>
+</section>
+
+</section>
+</body>
+</html>

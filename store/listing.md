@@ -3,8 +3,8 @@
 - 条目 ID：`aoadbkckejhpibpdepdhbabcodneoglf`
 - 发布账号：`a2265970279@gmail.com`（Publisher: a2265970279 / routine）
 - 提交版本：`1.0.1`
-- 状态：**Pending review（审核中）**，2026-12-04 提交
-- 商店地址（审核通过后生效）：https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf
+- 状态：**已上架（Published）**，2026-12-04 提交，2026-12-07 通过审核
+- 商店地址：https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf
 
 ## 已填写的信息
 
