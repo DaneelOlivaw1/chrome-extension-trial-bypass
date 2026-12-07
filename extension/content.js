@@ -13,6 +13,8 @@
   const EDITOR_SELECTOR = '.editor-v-root .ProseMirror, .ProseMirror';
 
   let host, shadow, fab, mask, textarea, preview, countEl, toastEl, fileInput, panel;
+  let titleInput, titleUse, titleStrip;
+  let titleTouched = false, titleUseTouched = false;
   let toastTimer = 0;
   let previewTimer = 0;
   let draftTimer = 0;
@@ -104,6 +106,22 @@
     .foot .grow { flex: 1; }
     .tip { color: #b0b7c3; font-size: 12px; }
 
+    .titlebar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-bottom: 1px solid #eef0f3; background: #fff;
+    }
+    .titlebar .lb { font-size: 12px; font-weight: 600; color: #6b7280; white-space: nowrap; }
+    .titlebar input[type=text] {
+      flex: 1; min-width: 0; height: 34px; padding: 0 10px;
+      border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; outline: none;
+    }
+    .titlebar input[type=text]:focus { border-color: #07c160; box-shadow: 0 0 0 3px rgba(7,193,96,.12); }
+    .titlebar .chk {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; color: #6b7280; white-space: nowrap; cursor: pointer;
+    }
+    .titlebar .chk input { accent-color: #07c160; }
+
     .toast {
       position: absolute; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(6px);
       max-width: 80%; padding: 10px 16px; border-radius: 8px;
@@ -129,6 +147,13 @@
           <label class="ghost" for="wxhi-file">导入 .html</label>
           <input id="wxhi-file" type="file" accept=".html,.htm,text/html" hidden>
           <button class="close" title="关闭（Esc）">×</button>
+        </div>
+
+        <div class="titlebar">
+          <span class="lb">文章标题</span>
+          <input class="tb-title" type="text" maxlength="64" placeholder="自动识别 &lt;title&gt; / &lt;h1&gt;，可手动改">
+          <label class="chk"><input class="tb-use" type="checkbox" checked>写入标题</label>
+          <label class="chk"><input class="tb-strip" type="checkbox">正文中删掉</label>
         </div>
 
         <div class="body">
@@ -178,6 +203,12 @@
     countEl = shadow.querySelector('.count');
     toastEl = shadow.querySelector('.toast');
     fileInput = shadow.querySelector('#wxhi-file');
+    titleInput = shadow.querySelector('.tb-title');
+    titleUse = shadow.querySelector('.tb-use');
+    titleStrip = shadow.querySelector('.tb-strip');
+
+    titleInput.addEventListener('input', () => { titleTouched = true; });
+    titleUse.addEventListener('change', () => { titleUseTouched = true; });
 
     // host 本身不挡页面点击，只有按钮和遮罩接收事件
     fab.style.pointerEvents = 'auto';

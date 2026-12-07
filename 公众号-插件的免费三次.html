@@ -6,35 +6,42 @@
 <title>AI 写的神仙排版，公众号贴不进去？我搞了个插件直接绕过微信限制</title>
 </head>
 <body style="margin:0;background:#f2f2f2;">
-<!-- 复制说明：浏览器打开本文件，从「系列介绍」全选到文末，直接粘贴进公众号后台。包含纯内联交互 SVG，不带外部脚本。 -->
-<section style="max-width:677px;margin:0 auto;background:#fff;padding:24px 18px 40px;font-size:16px;line-height:1.85;color:#333;letter-spacing:0.5px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;">
+<!-- 复制说明：浏览器打开本文件，从「系列介绍」全选到文末，直接粘贴进公众号后台。所有样式均内联，包含富文本层级与无 ID 事件冒泡原生交互。 -->
+<section style="max-width:677px;margin:0 auto;background:#fff;padding:26px 20px 48px;font-size:16px;line-height:1.9;color:#222;letter-spacing:0.5px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;">
 
-<section style="border-left:4px solid #2f6bff;background:#f4f7ff;padding:12px 14px;margin-bottom:28px;font-size:14px;color:#555;">
-<p style="margin:0;font-weight:bold;color:#2f6bff;">AI 编程必修课 · 番外</p>
-<p style="margin:6px 0 0;">不教你写代码，只讲软件工程中最关键的知识。那些你不必亲手实现，但必须理解的东西。让你用最少的学习成本，更好地指挥 AI 创造软件。</p>
+<!-- 顶部系列卡片 -->
+<section style="border-left:4px solid #2f6bff;background:#f4f7ff;padding:14px 16px;margin-bottom:32px;border-radius:0 8px 8px 0;">
+  <p style="margin:0;font-weight:700;color:#2f6bff;font-size:14px;letter-spacing:1px;">AI 编程必修课 · 番外</p>
+  <p style="margin:8px 0 0;font-size:14px;color:#555;line-height:1.7;">不教你写代码，只讲软件工程中最关键的知识。那些你不必亲手实现，但必须理解的东西。让你用最少的学习成本，更好地指挥 AI 创造软件。</p>
 </section>
 
-<h1 style="font-size:22px;line-height:1.5;margin:0 0 28px;color:#111;">AI 写的神仙排版，公众号贴不进去？我搞了个插件直接绕过微信限制</h1>
+<!-- 大标题 -->
+<h1 style="font-size:23px;line-height:1.45;margin:0 0 28px;color:#111;font-weight:800;letter-spacing:-0.2px;">AI 写的神仙排版，公众号贴不进去？我搞了个插件直接绕过微信限制</h1>
 
-<p style="margin:0 0 18px;">大家好，我是春秋。</p>
+<p style="margin:0 0 18px;">大家好，我是<strong style="color:#111;font-weight:700;">春秋</strong>。</p>
 
-<p style="margin:0 0 18px;">咱们用 AI 写公众号，肯定都经历过这个蛋疼时刻。</p>
+<p style="margin:0 0 18px;">咱们用 AI 写公众号，肯定都经历过这个<span style="color:#e5484d;font-weight:600;background:#fff1f2;padding:2px 6px;border-radius:4px;">蛋疼时刻</span>。</p>
 
-<p style="margin:0 0 18px;">你想跟读者讲清楚一个复杂逻辑，光靠大段文字，谁看谁困。</p>
+<p style="margin:0 0 18px;">你想跟读者讲清楚一个复杂逻辑，光靠大段干瘪文字，谁看谁困。</p>
 
 <p style="margin:0 0 18px;">现在 AI 贼聪明，写样式、画图、写 SVG 交互组件，分分钟就给你搞出来一个贼好看的 HTML 页面。</p>
 
-<p style="margin:0 0 18px;">你在浏览器里一跑，卧槽，又高级又丝滑，手指点一下还能动。</p>
+<p style="margin:0 0 18px;">你在浏览器里一跑，卧槽，又高级又丝滑，手指点一下还能动！</p>
 
-<p style="margin:0 0 18px;">然后你兴冲冲打开公众号后台，傻眼了。</p>
+<p style="margin:0 0 18px;">然后你兴冲冲打开公众号后台，<strong style="color:#e5484d;text-decoration:underline;text-underline-offset:4px;">当场傻眼了</strong>。</p>
 
-<p style="margin:0 0 18px;">微信这个编辑器，根本不给你直接贴 HTML 的地方。</p>
+<p style="margin:0 0 18px;">微信这个编辑器，<span style="background:#fef08a;padding:1px 5px;font-weight:600;border-radius:3px;">根本不给你直接贴 HTML 的地方</span>。</p>
 
-<!-- 交互组件 1：体验 Markdown 导入 vs 真正 HTML 导入的差距（无 id 事件冒泡嵌套写法） -->
-<section style="margin:30px 0 10px;text-align:center;">
+<!-- 引用金句块 -->
+<blockquote style="margin:24px 0;padding:14px 18px;background:#f8fafc;border-left:4px solid #64748b;color:#475569;font-size:15px;line-height:1.75;border-radius:0 6px 6px 0;">
+  市面上绝大部分排版工具，教你导 <code style="background:#e2e8f0;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:13px;">Markdown</code>。可那套简陋语法除了标题加粗，还能有啥？内联样式、交互卡片、精细动效，过一遍全部被剥得精光，打回石器时代！
+</blockquote>
+
+<!-- 交互组件 1：体验 Markdown 导入 vs 真正 HTML 导入的差距 -->
+<section style="margin:32px 0 12px;text-align:center;">
 <svg viewBox="0 0 340 180" width="100%" style="max-width:340px;background:#fcfcfd;border:1px solid #e4e7ed;border-radius:10px;display:inline-block;">
   <text x="170" y="26" text-anchor="middle" font-size="13" fill="#666" font-weight="bold">👉 分别戳一下红球和绿球试试</text>
-
+  
   <text x="80" y="62" text-anchor="middle" font-size="12" fill="#888">日常导 Markdown</text>
   <text x="260" y="62" text-anchor="middle" font-size="12" fill="#2f6bff" font-weight="bold">直接塞 HTML</text>
 
@@ -42,7 +49,7 @@
   <g fill-opacity="0">
     <animate attributeName="fill-opacity" begin="click" from="0" to="1" dur="0.2s" fill="freeze"/>
     <rect x="18" y="136" width="124" height="30" rx="4" fill="#fee2e2"/>
-    <text x="80" y="156" text-anchor="middle" font-size="11" fill="#b91c1c">样式没了 动效全废 💀</text>
+    <text x="80" y="156" text-anchor="middle" font-size="11" fill="#b91c1c" font-weight="bold">样式没了 动效全废 💀</text>
     <g style="cursor:pointer;">
       <circle cx="80" cy="100" r="24" fill="#e5484d" fill-opacity="1">
         <set attributeName="fill" to="#999" begin="click" fill="freeze"/>
@@ -55,7 +62,7 @@
   <g fill-opacity="0">
     <animate attributeName="fill-opacity" begin="click" from="0" to="1" dur="0.2s" fill="freeze"/>
     <rect x="198" y="136" width="124" height="30" rx="4" fill="#dcfce7"/>
-    <text x="260" y="156" text-anchor="middle" font-size="11" fill="#15803d">排版还在 交互丝滑 🎉</text>
+    <text x="260" y="156" text-anchor="middle" font-size="11" fill="#15803d" font-weight="bold">排版还在 交互丝滑 🎉</text>
     <g style="cursor:pointer;">
       <animateTransform attributeName="transform" type="scale" values="1;1.06;1" dur="0.4s" begin="click" repeatCount="1"/>
       <circle cx="260" cy="100" r="24" fill="#12a150" fill-opacity="1"/>
@@ -64,44 +71,42 @@
   </g>
 </svg>
 </section>
-<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（直接在微信里戳戳看，这就是原生 SVG 的魅力）</p>
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin:0 0 28px;">（直接在微信里戳戳看，这就是原生 SVG 的魅力）</p>
 
-<p style="margin:0 0 18px;">市面上大部分排版工具，教你导 Markdown。</p>
-
-<p style="margin:0 0 18px;">可 Markdown 那套简陋语法，除了标题加粗引用，还能有啥？</p>
-
-<p style="margin:0 0 18px;">你辛辛苦苦让 AI 调好的内联样式、交互卡片、精细边距，只要过一遍 Markdown，全给你剥得精光，打回石器时代。</p>
-
-<p style="margin:0 0 18px;">那咱能不能直接把完整的 HTML 塞进公众号正文？</p>
+<p style="margin:0 0 18px;">那咱能不能直接把完整的 <code style="background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:14px;font-weight:600;">HTML</code> 塞进公众号正文？</p>
 
 <p style="margin:0 0 18px;">能，但我被恶心到了。</p>
 
-<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
-<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">就塞个代码，只给我免费 3 次？</p>
+<!-- 章节小标题 1 -->
+<section style="margin:44px 0 20px;padding-left:12px;border-left:4px solid #111;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#111;line-height:1.4;">就塞个代码，只给我免费 3 次？</p>
 </section>
 
 <p style="margin:0 0 18px;">一开始我也偷懒，装了某伴插件。</p>
 
 <p style="margin:0 0 18px;">它确实有个「编辑源代码」的功能，点开弹个小黑框，把 HTML 贴进去，点插入，能用。</p>
 
-<p style="margin:0 0 18px;">但弹窗底下有一行不起眼的小灰字：免费试用 3 次。</p>
+<p style="margin:0 0 18px;">但弹窗底下有一行不起眼的小灰字：<span style="color:#64748b;text-decoration:line-through;">免费试用 3 次</span>。</p>
 
 <p style="margin:0 0 18px;">我平时写得少，隔几天贴一次，一个月刚好把这 3 次磨光了。</p>
 
 <p style="margin:0 0 18px;">第 4 次我正要发文章，一点开，直接跳出来个大大的 VIP 升级弹窗：</p>
 
-<p style="margin:0 0 18px;">「您的免费次数已用完，开通会员解锁无限次插入。」</p>
+<!-- 警示/吐槽引用卡片 -->
+<section style="background:#fff1f2;border-left:4px solid #e11d48;padding:12px 16px;border-radius:0 6px 6px 0;margin:0 0 20px;font-size:14px;color:#9f1239;font-weight:500;">
+  「您的免费次数已用完，开通会员解锁无限次插入。」
+</section>
 
 <p style="margin:0 0 18px;">我当时就乐了。</p>
 
-<p style="margin:0 0 18px;">兄弟们，这个功能它压根没走任何服务器算力啊！</p>
+<p style="margin:0 0 18px;">兄弟们，<strong style="color:#0f172a;background:#fef08a;padding:1px 4px;">这个功能它压根没走任何服务器算力啊！</strong></p>
 
 <p style="margin:0 0 18px;">这行 HTML 是从我自己的剪贴板，塞进我当前浏览器打开的微信草稿里。</p>
 
-<p style="margin:0 0 18px;">这纯粹是在我的电脑上，往输入框里贴段文本而已，连他们家一分钱服务器流量都没吃，凭啥卡我 3 次收我保护费？</p>
+<p style="margin:0 0 18px;">这纯粹是在我的电脑上，往输入框里贴段文本而已，连他们家<strong style="color:#e5484d;">一分钱服务器流量都没吃</strong>，凭啥卡我 3 次收我保护费？</p>
 
-<!-- 交互组件 2：无 id 事件冒泡嵌套写法，点击按钮立即走 0.5s 进度条，0.5s 后整块覆盖输出 Log 并破解 VIP -->
-<section style="margin:30px 0 10px;text-align:center;">
+<!-- 交互组件 2：无 ID 事件冒泡架构黑客注入终端（0.5s 平滑进度条 + 不透明物理遮挡无叠影） -->
+<section style="margin:32px 0 12px;text-align:center;">
 <svg viewBox="0 0 340 300" width="100%" style="max-width:340px;background:#0d1117;border:1px solid #30363d;border-radius:10px;display:inline-block;overflow:hidden;">
   <!-- 控制台顶部窗口栏 -->
   <rect x="0" y="0" width="340" height="30" fill="#161b22"/>
@@ -110,7 +115,7 @@
   <circle cx="44" cy="15" r="4.5" fill="#27c93f"/>
   <text x="170" y="20" text-anchor="middle" font-size="11" fill="#8b949e" font-family="monospace">Console - DevTools / Memory Inject</text>
 
-  <!-- 底层初始状态（会被点击后的不透明结果层严严实实盖住） -->
+  <!-- 底层初始状态（0.5s后被不透明结果层完全盖住） -->
   <rect x="14" y="40" width="312" height="48" rx="6" fill="#211215" stroke="#f85149" stroke-width="1.2"/>
   <text x="24" y="58" font-size="11" fill="#f85149" font-family="monospace">⚠ [STATUS] freeUseCount: 0 | isVip: false</text>
   <text x="24" y="76" font-size="11" fill="#ff7b72" font-family="monospace">🔒 插入拦截：免费次数已用完，请充值 VIP</text>
@@ -118,7 +123,7 @@
   <rect x="14" y="142" width="312" height="146" rx="6" fill="#030712" stroke="#1f2937"/>
   <text x="24" y="170" font-size="11" fill="#4b5563" font-family="monospace">&gt; 等待用户点击注入脚本...</text>
 
-  <!-- 注入冒泡触发组：按钮在里面，点击按钮冒泡触发 0.5s 进度条和最终结果覆盖 -->
+  <!-- 注入冒泡触发组：按钮在内，点击冒泡触发0.5s进度条与结果全量覆盖 -->
   <g fill-opacity="0">
     <animate attributeName="fill-opacity" begin="click+0.5s" from="0" to="1" dur="0.08s" fill="freeze"/>
 
@@ -127,7 +132,7 @@
     <text x="24" y="58" font-size="11" fill="#3fb950" font-family="monospace">✔ [PATCHED] freeUseCount: 9999 | isVip: true</text>
     <text x="24" y="76" font-size="11" fill="#7ee787" font-family="monospace">🔓 限制已破解：VIP 特权已激活，可无限插入</text>
 
-    <!-- 0.5s 后用实底黑框完全盖住底层占位字，再输出 4 行 Log，绝无叠影 -->
+    <!-- 0.5s 后用纯黑实底方块物理盖住底层占位字，彻底消除重叠 -->
     <rect x="14" y="142" width="312" height="146" rx="6" fill="#030712"/>
     <text x="24" y="166" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [1/4] 定位 React Fiber 弹窗实例... OK</text>
     <text x="24" y="186" font-size="11" fill="#58a6ff" font-family="monospace">&gt; [2/4] Hook inst.setState: 内存覆写完成</text>
@@ -139,12 +144,12 @@
     <text x="170" y="255" text-anchor="middle" font-size="11" fill="#7ee787" font-weight="bold" font-family="monospace">🎉 限制已击穿！编辑源代码不限次生效</text>
     <text x="170" y="271" text-anchor="middle" font-size="10" fill="#a3e635" font-family="monospace">弹窗小灰字消失 | 点插入不再弹 VIP</text>
 
-    <!-- 按钮本身显式 fill-opacity="1"，点击即刻触发 0.5s 注入进度条 -->
+    <!-- 按钮：带点击0.5s平滑走完的高亮进度条 -->
     <g style="cursor:pointer;">
       <rect x="50" y="98" width="240" height="34" rx="17" fill="#1f6feb" fill-opacity="1">
         <set attributeName="fill" to="#238636" begin="click+0.5s" fill="freeze"/>
       </rect>
-      <!-- 0.5s 注入进度条高亮 -->
+      <!-- 0.5s 进度条动态填充 -->
       <rect x="50" y="98" width="0" height="34" rx="17" fill="#2ea043" fill-opacity="1">
         <animate attributeName="width" begin="click" from="0" to="240" dur="0.5s" fill="freeze"/>
       </rect>
@@ -153,13 +158,13 @@
   </g>
 </svg>
 </section>
-<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（戳一下「敲回车注入」，0.5 秒完成注入并打满 Log 破解 VIP）</p>
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin:0 0 28px;">（戳一下「敲回车注入」，0.5 秒平滑注入打满 Log 破解 VIP）</p>
 
-<p style="margin:0 0 18px;">我顺手按 F12 扒开它的插件脚本。</p>
+<p style="margin:0 0 18px;">我顺手按 <code style="background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:600;">F12</code> 扒开它的插件脚本。</p>
 
-<p style="margin:0 0 18px;">果然，里面有个 handleInsertSourceCode，就拿三个变量卡人：一个 isVip，一个 freeUseCount，一个 sourceCodeInsertFree。</p>
+<p style="margin:0 0 18px;">果然，里面有个 <code style="background:#f1f5f9;color:#0f172a;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:13px;">handleInsertSourceCode</code>，就拿三个变量卡人：<code style="background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px;font-size:13px;font-family:monospace;">isVip</code>、<code style="background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px;font-size:13px;font-family:monospace;">freeUseCount</code>、<code style="background:#e0f2fe;color:#0369a1;padding:2px 6px;border-radius:4px;font-size:13px;font-family:monospace;">sourceCodeInsertFree</code>。</p>
 
-<p style="margin:0 0 18px;">我在控制台敲了一行代码，强行把状态改成了 VIP，次数改成 9999。</p>
+<p style="margin:0 0 18px;">我在控制台敲了一行代码，强行把状态改成了 <code style="background:#dcfce7;color:#15803d;padding:2px 6px;border-radius:4px;font-weight:bold;font-size:13px;">VIP</code>，次数改成 <strong style="color:#15803d;">9999</strong>。</p>
 
 <p style="margin:0 0 18px;">限制当场蒸发，直接就能塞进去了。</p>
 
@@ -167,82 +172,97 @@
 
 <p style="margin:0 0 18px;">我就想，天天陪它的混淆脚本斗智斗勇，我图啥啊？</p>
 
-<p style="margin:0 0 18px;">既然微信编辑器本身支持塞 HTML，我干嘛不自己写一个完完全全属于咱们自己的插件？</p>
+<p style="margin:0 0 18px;">既然微信编辑器本身支持塞 HTML，我干嘛不自己写一个<strong style="color:#2f6bff;background:#eff6ff;padding:2px 6px;border-radius:4px;">完完全全属于咱们自己的插件</strong>？</p>
 
-<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
-<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">动手！指挥 AI 给咱手搓一个正经插件</p>
+<!-- 章节小标题 2 -->
+<section style="margin:44px 0 20px;padding-left:12px;border-left:4px solid #111;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#111;line-height:1.4;">动手！指挥 AI 给咱手搓一个正经插件</p>
 </section>
 
 <p style="margin:0 0 18px;">很多人以为写 Chrome 插件是程序员才能干的事。</p>
 
-<p style="margin:0 0 18px;">真不用。原理懂了，指挥 AI 就跟指挥实习生一样简单。</p>
+<p style="margin:0 0 18px;">真不用。<span style="background:#fef08a;padding:1px 5px;font-weight:600;border-radius:3px;">原理懂了，指挥 AI 就跟指挥实习生一样简单。</span></p>
 
-<p style="margin:0 0 18px;">我在微信编辑器的源码里翻到了最核心的东西：微信官方自己留了一个全局接口叫 <code>__MP_Editor_JSAPI__</code>，里面有个 <code>mp_editor_set_content</code> 方法。</p>
+<p style="margin:0 0 18px;">我在微信编辑器的源码里翻到了最核心的东西：微信官方自己留了一个全局接口叫 <code style="background:#e0e7ff;color:#4338ca;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;">__MP_Editor_JSAPI__</code>，里面有个 <code style="background:#e0e7ff;color:#4338ca;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;">mp_editor_set_content</code> 方法。</p>
 
 <p style="margin:0 0 18px;">这不就结了！连模拟按键粘贴都省了，直接调用微信自己的官方方法，又稳又安全，还不会把编辑器撤销栈搞乱。</p>
 
 <p style="margin:0 0 18px;">我直接给 AI 下需求：</p>
 
-<section style="background:#282c34;color:#abb2bf;border-radius:8px;padding:14px 16px;margin:0 0 18px;font-size:14px;line-height:1.8;font-family:Menlo,Consolas,monospace;">
-帮我写一个 Chrome 扩展（Manifest V3）：<br>
-1. 注入到 mp.weixin.qq.com 图文编辑页的主世界。<br>
-2. 右下角放个清爽的「导入 HTML」绿色按钮。<br>
-3. 点开弹窗：左边粘源码或拖拽 .html 文件，右边实时预览。<br>
-4. 预览时自动过滤掉 script 标签，样式完全保留。<br>
-5. 点替换正文，调用微信编辑器的 mp_editor_set_content 接口塞进去，失败了自动兜底模拟粘贴。
+<!-- 终端指令代码框 -->
+<section style="background:#1e1e24;color:#abb2bf;border-radius:8px;padding:16px 18px;margin:0 0 20px;font-size:13px;line-height:1.85;font-family:Menlo,Consolas,monospace;border:1px solid #2d3139;">
+  <span style="color:#e5c07b;">帮我写一个 Chrome 扩展（Manifest V3）：</span><br>
+  1. 注入到 <span style="color:#98c379;">mp.weixin.qq.com</span> 图文编辑页的主世界。<br>
+  2. 右下角放个清爽的「导入 HTML」绿色按钮。<br>
+  3. 点开弹窗：左边粘源码或拖拽 .html 文件，右边实时预览。<br>
+  4. 预览时自动过滤掉 script 标签，样式完全保留。<br>
+  5. 点替换正文，调用微信编辑器的 <span style="color:#61afef;">mp_editor_set_content</span> 接口塞进去，失败了自动兜底模拟粘贴。
 </section>
 
-<p style="margin:0 0 18px;">AI 前后改了两版，把 Shadow DOM 隔离和草稿本地保存都给补齐了。</p>
+<p style="margin:0 0 18px;">AI 前后改了两版，把 <code style="background:#f1f5f9;color:#0f172a;padding:2px 5px;border-radius:4px;font-size:13px;">Shadow DOM</code> 隔离和草稿本地保存都给补齐了。</p>
 
 <p style="margin:0 0 18px;">来看下成品长啥样：</p>
 
-<section style="margin:22px 0 10px;text-align:center;">
-<img src="docs/dialog.png" alt="公众号 HTML 导入插件界面" style="width:100%;max-width:100%;border:1px solid #eee;border-radius:8px;display:block;">
+<!-- 截图展示 -->
+<section style="margin:24px 0 12px;text-align:center;">
+  <img src="docs/dialog.png" alt="公众号 HTML 导入插件界面" style="width:100%;max-width:100%;border:1px solid #e2e8f0;border-radius:8px;display:block;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
 </section>
-<p style="font-size:12px;color:#999;text-align:center;margin:0 0 24px;">（界面极其简单：左边贴代码，右边看预览，草稿关掉还在）</p>
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin:0 0 28px;">（界面极其简单：左边贴代码，右边看预览，草稿关掉还在）</p>
 
-<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
-<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">官方审核过了！直接去 Chrome 商店免费领</p>
+<!-- 章节小标题 3 -->
+<section style="margin:44px 0 20px;padding-left:12px;border-left:4px solid #111;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#111;line-height:1.4;">官方审核过了！直接去 Chrome 商店免费领</p>
 </section>
 
 <p style="margin:0 0 18px;">之前自己用离线包装，新版 Chrome 天天报「CRX 缺少商店签名」，还得开开发者模式，太烦了。</p>
 
 <p style="margin:0 0 18px;">我一想，既然都做出来了，为了方便兄弟们直接用，我干脆自己掏了 5 美刀注册了个开发者账号，直接上架到了 Google 官方应用店。</p>
 
-<p style="margin:0 0 18px;">完全免费，代码开源，就是送给各位公众号运营和写文章的兄弟们白嫖的！</p>
+<p style="margin:0 0 18px;"><strong style="color:#15803d;background:#dcfce7;padding:2px 6px;border-radius:4px;">完全免费，代码开源</strong>，就是送给各位公众号运营和写文章的兄弟们白嫖的！</p>
 
 <p style="margin:0 0 18px;">前几天官方审核正式通过了。</p>
 
 <p style="margin:0 0 18px;">现在大家完全不需要折腾任何复杂代码，也不用开什么开发者模式，点一下就能装。</p>
 
-<section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px 16px 8px;margin:0 0 20px;">
-<p style="margin:0 0 12px;font-weight:bold;color:#1e293b;font-size:16px;">🛠️ 安装与使用教程（只需 1 分钟）：</p>
+<!-- 步骤卡片 -->
+<section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:20px 18px 8px;margin:24px 0;">
+  <p style="margin:0 0 16px;font-weight:800;color:#0f172a;font-size:16px;">🛠️ 安装与使用教程（只需 1 分钟）：</p>
 
-<p style="margin:0 0 12px;"><strong>第一步：打开 Chrome 商店安装</strong><br>
-复制这个官方商店地址，或者点文末的「阅读原文」直达：<br>
-<span style="display:inline-block;word-break:break-all;color:#2f6bff;font-size:13px;background:#eef2ff;padding:4px 8px;border-radius:4px;margin-top:4px;">https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf</span><br>
-打开后，点右上角蓝色的「<strong>添加至 Chrome</strong>」，弹出提示点确认就完事了。</p>
+  <p style="margin:0 0 14px;color:#334155;">
+    <strong style="color:#0f172a;">第一步：打开 Chrome 商店安装</strong><br>
+    复制这个官方商店地址，或者点文末的「阅读原文」直达：<br>
+    <span style="display:inline-block;word-break:break-all;color:#2f6bff;font-size:12px;background:#eef2ff;padding:6px 10px;border-radius:4px;margin-top:6px;font-family:monospace;border:1px solid #e0e7ff;">https://chromewebstore.google.com/detail/aoadbkckejhpibpdepdhbabcodneoglf</span><br>
+    打开后，点右上角蓝色的「<strong style="color:#2f6bff;">添加至 Chrome</strong>」，弹出提示点确认就完事了。
+  </p>
 
-<p style="margin:0 0 12px;"><strong>第二步：进公众号后台</strong><br>
-打开微信公众号后台，进入任意一篇图文的编辑页面。你会发现右下角多了一个绿色的「<strong>导入 HTML</strong>」小按钮。</p>
+  <p style="margin:0 0 14px;color:#334155;">
+    <strong style="color:#0f172a;">第二步：进公众号后台</strong><br>
+    打开微信公众号后台，进入任意一篇图文的编辑页面。你会发现右下角多了一个绿色的「<strong style="color:#15803d;">导入 HTML</strong>」小按钮。
+  </p>
 
-<p style="margin:0 0 12px;"><strong>第三步：一键塞进正文</strong><br>
-点开它，把你让 AI 写的 HTML 代码贴进左边（或者直接把 .html 文件拖进去）。右边立刻出预览，点「<strong>替换正文</strong>」，整篇文章就乖乖躺进公众号里了，样式完好无损！</p>
+  <p style="margin:0 0 14px;color:#334155;">
+    <strong style="color:#0f172a;">第三步：一键塞进正文</strong><br>
+    点开它，把你让 AI 写的 HTML 代码贴进左边（或者直接把 <code style="background:#e2e8f0;color:#0f172a;padding:1px 4px;border-radius:3px;font-size:12px;">.html</code> 文件拖进去）。右边立刻出预览，点「<strong style="color:#15803d;">替换正文</strong>」，整篇文章就乖乖躺进公众号里了，样式完好无损！
+  </p>
 
-<p style="margin:0 0 12px;">不满意怎么办？直接按键盘的 <code>⌘ + Z</code>（Windows 是 <code>Ctrl + Z</code>），秒级撤销，原稿一点不丢。</p>
+  <p style="margin:0 0 14px;color:#64748b;font-size:14px;">
+    不满意怎么办？直接按键盘的 <kbd style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;font-size:12px;color:#0f172a;box-shadow:0 1px 1px rgba(0,0,0,0.1);">⌘ + Z</kbd>（Windows 是 <kbd style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:3px;padding:2px 6px;font-size:12px;color:#0f172a;box-shadow:0 1px 1px rgba(0,0,0,0.1);">Ctrl + Z</kbd>），秒级撤销，原稿一点不丢。
+  </p>
 </section>
 
-<section style="margin:40px 0 18px;padding-left:11px;border-left:4px solid #111;">
-<p style="margin:0;font-size:19px;font-weight:bold;color:#111;line-height:1.5;">纯本地安全运行，不碰你的任何隐私</p>
+<!-- 章节小标题 4 -->
+<section style="margin:44px 0 20px;padding-left:12px;border-left:4px solid #111;">
+  <p style="margin:0;font-size:19px;font-weight:800;color:#111;line-height:1.4;">纯本地安全运行，不碰你的任何隐私</p>
 </section>
 
 <p style="margin:0 0 18px;">给咱们自己做工具，底线一定得把牢：</p>
 
-<section style="background:#fafafa;border-radius:8px;padding:16px 16px 4px;margin:0 0 18px;font-size:15px;">
-<p style="margin:0 0 12px;">▸ <strong>完全免费，终身不限次</strong>：没广告，没 VIP 套路，永远不弹升级框。</p>
-<p style="margin:0 0 12px;">▸ <strong>零网络请求</strong>：只在你自己的电脑内存里跑，不上传任何文章内容到外部服务器。</p>
-<p style="margin:0 0 12px;">▸ <strong>代码全开源</strong>：GitHub 搜索 <code>DaneelOlivaw1/chrome-extension-trial-bypass</code>，一行行代码随便查。</p>
-<p style="margin:0 0 12px;">▸ <strong>安全权限极简</strong>：只匹配 mp.weixin.qq.com 编辑页，别的网页一概不碰。</p>
+<!-- 底线清单卡片 -->
+<section style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:18px 18px 4px;margin:0 0 24px;font-size:15px;line-height:1.8;">
+  <p style="margin:0 0 12px;color:#334155;">▸ <strong style="color:#0f172a;">完全免费，终身不限次</strong>：没广告，没 VIP 套路，永远不弹升级框。</p>
+  <p style="margin:0 0 12px;color:#334155;">▸ <strong style="color:#0f172a;">零网络请求</strong>：只在你自己的电脑内存里跑，不上传任何文章内容到外部服务器。</p>
+  <p style="margin:0 0 12px;color:#334155;">▸ <strong style="color:#0f172a;">代码全开源</strong>：GitHub 搜索 <code style="background:#e2e8f0;color:#0f172a;padding:2px 5px;border-radius:4px;font-family:monospace;font-size:12px;">DaneelOlivaw1/chrome-extension-trial-bypass</code>，一行行代码随便查。</p>
+  <p style="margin:0 0 12px;color:#334155;">▸ <strong style="color:#0f172a;">安全权限极简</strong>：只匹配 <code style="background:#e2e8f0;color:#0f172a;padding:2px 5px;border-radius:4px;font-family:monospace;font-size:12px;">mp.weixin.qq.com</code> 编辑页，别的网页一概不碰。</p>
 </section>
 
 <p style="margin:0 0 18px;">技术不是拿来给别人设卡收费的。</p>
@@ -251,18 +271,20 @@
 
 <p style="margin:0 0 18px;">去装上试试吧，下回让 AI 给你写一篇带漂亮样式的排版，痛痛快快塞进微信里，舒服了！</p>
 
-<!-- 底部关注引导 -->
-<section style="margin-top:40px;background:#f4f7ff;border-radius:10px;padding:20px 18px;text-align:center;">
-<p style="margin:0 0 10px;font-size:17px;font-weight:bold;color:#2f6bff;">AI 编程必修课 · 持续连载中</p>
-<p style="margin:0 0 14px;font-size:15px;color:#555;">这个系列专门写给不打算学写代码、但想用 AI 做出靠谱软件的朋友。<br>不讲花里胡哨的操作细节，只讲关键的工程决策与避坑常识。</p>
-<section style="background:#fff;border-radius:8px;padding:10px 14px;margin:0 0 14px;text-align:left;font-size:14px;color:#555;line-height:1.9;">
-<p style="margin:0;color:#999;">下期预告：</p>
-<p style="margin:0;">▸ AI 把代码改崩了咋一键回滚？普通人必懂的 Git 常识</p>
-<p style="margin:0;">▸ 软件数据到底存在哪？数据模型和数据库大白话</p>
-<p style="margin:0;">▸ 怎么判断 AI 到底有没有做对？用验收思维防忽悠</p>
-</section>
-<p style="margin:0 0 10px;font-size:15px;color:#333;">觉得有用就点个关注，身边有被微信排版折磨的朋友，欢迎顺手转发给他！</p>
-<p style="margin:0;font-size:15px;color:#2f6bff;font-weight:bold;">你在用微信排版或者指挥 AI 做东西时，还被哪些奇葩限制恶心过？评论区咱们一块聊聊！</p>
+<!-- 底部关注引导卡片 -->
+<section style="margin-top:44px;background:#f4f7ff;border:1px solid #e0e7ff;border-radius:12px;padding:24px 20px;text-align:center;">
+  <p style="margin:0 0 10px;font-size:17px;font-weight:800;color:#2f6bff;">AI 编程必修课 · 持续连载中</p>
+  <p style="margin:0 0 16px;font-size:14px;color:#475569;line-height:1.7;">这个系列专门写给不打算学写代码、但想用 AI 做出靠谱软件的朋友。<br>不讲花里胡哨的操作细节，只讲关键的工程决策与避坑常识。</p>
+  
+  <section style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px 16px;margin:0 0 16px;text-align:left;font-size:14px;color:#334155;line-height:2;">
+    <p style="margin:0 0 4px;color:#94a3b8;font-weight:700;font-size:13px;">下期预告：</p>
+    <p style="margin:0;">▸ AI 把代码改崩了咋一键回滚？普通人必懂的 Git 常识</p>
+    <p style="margin:0;">▸ 软件数据到底存在哪？数据模型和数据库大白话</p>
+    <p style="margin:0;">▸ 怎么判断 AI 到底有没有做对？用验收思维防忽悠</p>
+  </section>
+  
+  <p style="margin:0 0 10px;font-size:15px;color:#1e293b;font-weight:600;">觉得有用就点个关注，身边有被微信排版折磨的朋友，欢迎顺手转发给他！</p>
+  <p style="margin:0;font-size:14px;color:#2f6bff;font-weight:700;">你在用微信排版或者指挥 AI 做东西时，还被哪些奇葩限制恶心过？评论区咱们一块聊聊！</p>
 </section>
 
 </section>
